@@ -8,3 +8,11 @@ Walking, Crafting, Armor, Weapons, Breaking Blocks, Inventory and unique sprites
 
 Future Features include:
 Sounds, projectiles, diverse combat, more layers and dimensions
+
+
+### INSTALL GUIDE
+
+1. Navigate to [this url](https://z2go.itch.io/johncraft)
+2. Follow the download guide
+3. Note: If MacOS doesn't let you open it, go to System Settings/Privacy & Security and scroll down to open it
+4. Note: It may be too big a window to run well on your Mac so you might need to change your screen resolution by searching "resolution" in System Settings
