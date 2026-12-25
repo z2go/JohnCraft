@@ -14,7 +14,10 @@ using namespace std;
 
 const int worldSize = 100;
 
-Player player = Player(800, 450);
+int screenX = 1600;
+int screenY = 900;
+
+Player player = Player(screenX/2, screenY/2);
 
 Texture blockTexture;
 Texture playerTexture;
@@ -87,9 +90,6 @@ Vector2f bigCraftResultPos;
 Vector2f smallCraftResultPos;
 
 int slotHover = 0;
-
-int screenX = 1600;
-int screenY = 900;
 
 bool leftMouseClicked = false;
 bool rightMouseClicked = false;
@@ -704,8 +704,8 @@ InventoryItem checkCrafts(){
 }
 
 void movePlayer() {
-	player.gridPosition.x = floor((player.position.x - 800 + 80) / 128);
-	player.gridPosition.y = floor((player.position.y - 450 + 80) / 128);
+	player.gridPosition.x = floor((player.position.x - screenX/2 + 80) / 128);
+	player.gridPosition.y = floor((player.position.y - screenY/2 + 80) / 128);
 	float speedMult;
 	if (dimension == 0)
 	{
@@ -755,7 +755,7 @@ void drawBlocks() {
 	}
 	else
 	{
-		breakingSprite.setPosition(-1000, -1000);
+		breakingSprite.setPosition(0, screenY*2);
 	}
 
 	for (int i = player.gridPosition.x-7; i < player.gridPosition.x + 8; i++) {
@@ -764,8 +764,8 @@ void drawBlocks() {
 				if (dimension == 0) {
 					if (i >= 0 and i < worldSize and j >= 0 and j < worldSize) {
 						updateCount++;
-						blocks[i][j].screenPosition.x = i * 128 - player.position.x + 1600;
-						blocks[i][j].screenPosition.y = j * 128 - player.position.y + 900;
+						blocks[i][j].screenPosition.x = i * 128 - player.position.x + screenX;
+						blocks[i][j].screenPosition.y = j * 128 - player.position.y + screenY;
 						blockSprite[i][j].setPosition(blocks[i][j].screenPosition.x, blocks[i][j].screenPosition.y);
 						window.draw(blockSprite[i][j]);
 
@@ -808,10 +808,10 @@ void drawBlocks() {
 
 void checkPlayerDamage() {
 	for (Entity e : entities) {
-		int entityX = e.position.x - player.position.x + 1600;
-		int entityY = e.position.y - player.position.y + 900;
+		int entityX = e.position.x - player.position.x + screenX;
+		int entityY = e.position.y - player.position.y + screenY;
 		int damage;
-		if (abs(entityX-800) < 10 + e.size.x and abs(entityY - 450) < 20 + e.size.y) {
+		if (abs(entityX-screenX/2) < 10 + e.size.x and abs(entityY - screenY/2) < 20 + e.size.y) {
 			damage = e.damage;
 			for (int i = 0; i < 4; i++) {
 				damage -= armor[i].damageReduction;
@@ -1263,8 +1263,8 @@ void drawEntities(int imgCount) {
 		switch (e.type) {
 		case 0:
 			if (e.dimension == dimension) {
-				int bossX = e.position.x - player.position.x + 1600;
-				int bossY = e.position.y - player.position.y + 900;
+				int bossX = e.position.x - player.position.x + screenX;
+				int bossY = e.position.y - player.position.y + screenY;
 
 				bossSprite.setPosition(bossX, bossY);
 				window.draw(bossSprite);
@@ -1404,6 +1404,7 @@ void drawDeathScreen() {
 
 
 }
+
 int main()
 {
 	entities.push_back(Entity(1000, 1000, 0));
