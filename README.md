@@ -12,7 +12,12 @@ Sounds, projectiles, diverse combat, more layers and dimensions
 
 ### INSTALL GUIDE
 
-1. Navigate to [this url](https://z2go.itch.io/johncraft)
-2. Follow the download guide
-3. Note: If MacOS doesn't let you open it, go to System Settings/Privacy & Security and scroll down to open it
-4. Note: It may be too big a window to run well on your Mac so you might need to change your screen resolution by searching "resolution" in System Settings
+1. [Install Homebrew](https://brew.sh/)
+2. Run in your terminal:
+   ```
+   brew install sfml@2
+   ```
+3. Navigate to [this url](https://z2go.itch.io/johncraft)
+4. Follow the download guide
+6. Note: If MacOS doesn't let you open it, go to System Settings/Privacy & Security and scroll down to open it
+7. Note: It may be too big a window to run well on your Mac so you might need to change your screen resolution by searching "resolution" in System Settings
